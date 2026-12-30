@@ -14,8 +14,9 @@ Read the current docs for each library before using it.
 4. **DI:** container, registry types, the three registries, and the test that resolves every key.
 5. **Presentation:** `hooks.types.ts`, routes and query key constants, `toErrorKey`, formatters, i18n with `id` and `en`,
    and the loading, popup-error, network-status and selected-outlet contexts.
-6. **App:** providers in the root layout, the QueryClient with its shared error handler, session and permission gates, the
-   navigation shell, `error.tsx` and `not-found.tsx`. Remove the create-next-app page and its images.
+6. **App:** design tokens from Figma in `app/globals.css`, providers in the root layout, the QueryClient with its shared
+   error handler, session and permission gates, the navigation shell, `error.tsx` and `not-found.tsx`. Remove the
+   create-next-app page and its images.
 
 **Done when** a signed-out visitor is sent to `/login` (a placeholder for now), tests cover the refresh and permission
 cases named in the data and domain rules, and the `verify` skill passes.

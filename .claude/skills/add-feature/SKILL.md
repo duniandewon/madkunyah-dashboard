@@ -41,9 +41,12 @@ layer is in `.claude/rules/`; do not restate or override those rules here.
    - **Built:** take the fields from the handler's types, and the rules from `../madkunyah-docs`.
    - **Planned:** use `../madkunyah-docs/planned/`. Not finding a proposal does not block the feature: write one there in
      the same style and point it out when asking for approval. Never edit `../madkunyah-be-services`.
-3. Copy [spec-template.md](spec-template.md) to `.claude/specs/<name>.md` and fill it in. Delete sections that do not
+3. Find the feature's frames in the Figma file linked in `CLAUDE.md`, read them, and link each one in the spec. If you
+   cannot find or open them, ask for the frame links. Compare them with the API and permissions: missing states and
+   fields the API does not have go under "Decisions".
+4. Copy [spec-template.md](spec-template.md) to `.claude/specs/<name>.md` and fill it in. Delete sections that do not
    apply. Put real choices under "Decisions", each with a recommendation.
-4. **Stop and ask for approval.** Summarise the screens, planned endpoints and decisions; do not paste the whole spec.
+5. **Stop and ask for approval.** Summarise the screens, planned endpoints and decisions; do not paste the whole spec.
    Write no feature code before the user approves. This is the only planned stop.
 
 ## 2. Domain
@@ -73,10 +76,14 @@ contract for step 6.
 
 ## 6. Screen
 
+Read the spec's Figma frames again before writing markup. Reuse existing components and the tokens in `app/globals.css`;
+Figma's generated code is a reference, not code to paste.
+
 Translations in `id` and `en`, sections, page shell, route file, then the nav item with its permission.
 
 **Check:** screen tests pass. Run `pnpm dev` and look at it in a browser at phone and desktop width, using the keyboard
-once. If no browser is available, say so in the report.
+once. Compare it with the Figma frames and fix or report each difference. If no browser is available, say so in the
+report.
 
 ## 7. Verify and report
 

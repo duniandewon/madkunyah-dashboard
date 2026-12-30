@@ -19,6 +19,11 @@ the code wins.
 **Planned endpoints:** backend work never blocks a screen. If an endpoint is not built yet, build against its proposal in
 `../madkunyah-docs/planned/` with mocked responses (see the data rule). If there is no proposal, write one there first.
 
+**Design:** [Figma: madkunyah-dashboard](https://www.figma.com/design/EmHUzCDjo2sflfZtYgCy9O/madkunyah-dashboard). Each
+feature's spec links its exact frames. Figma decides how a screen looks; the approved spec, the API and permissions decide
+what it does and which data it shows. Where they disagree, list it under "Decisions" in the spec; never invent a field or
+silently drop one. Colors, type, spacing and radius become tokens in `app/globals.css`; do not hardcode values from Figma.
+
 ## Stack
 
 | Concern | Choice |

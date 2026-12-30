@@ -23,6 +23,14 @@ For each screen: what it shows, in order of importance, and the actions on it.
 
 **Search params:** name, allowed values, default.
 
+## Figma
+
+Link exact frames (the URL contains `node-id=`). Write "not designed" for a missing state and settle it under "Decisions".
+
+| Screen or state | Phone | Desktop |
+| --- | --- | --- |
+| | | |
+
 ## Access
 
 | What | Needs |
@@ -38,7 +46,7 @@ For each screen: what it shows, in order of importance, and the actions on it.
 
 **Error codes with their own behaviour:** `code` → what happens. All others use the default handling.
 
-## Design
+## Technical design
 
 - **Entities and repository methods:**
 - **Use cases:** name and the decision each makes, or "none"
