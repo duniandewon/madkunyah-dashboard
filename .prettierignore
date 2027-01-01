@@ -1,0 +1,9 @@
+# .gitignore is respected as well.
+pnpm-lock.yaml
+public/
+
+# Hand-wrapped docs, and AGENTS.md is rewritten by `next dev`.
+*.md
+
+# Local, rewritten by Claude Code.
+.claude/settings.local.json
