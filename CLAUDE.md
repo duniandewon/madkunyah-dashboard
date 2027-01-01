@@ -123,11 +123,15 @@ Workflows are skills. Feature specs live in `.claude/specs/<name>.md`:
 ```bash
 pnpm dev            # local dev server
 pnpm build          # static export to out/
-pnpm lint           # ESLint (Stylelint planned)
-pnpm typecheck
-pnpm test           # Vitest (test:watch, test:coverage)
+pnpm format         # Prettier (format:check only reports)
+pnpm lint           # ESLint, type-aware, with the layer rules; warnings fail (Stylelint planned)
+pnpm typecheck      # generates the Next.js route types, then tsc
+pnpm test           # Vitest (test:watch; test:coverage enforces 85% per file in domain, data, controllers)
+pnpm check:boundaries  # layer rules ESLint does not cover: packages, process.env, container.resolve
 pnpm check:bundle   # planned: build + bundle budgets
 ```
+
+CI (`.github/workflows/ci.yml`) runs these checks on every pull request and on `main`.
 
 ## Non-negotiables
 

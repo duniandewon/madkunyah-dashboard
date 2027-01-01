@@ -1,35 +1,35 @@
-import { render, screen } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi } from "vitest"
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 
-describe("Button", () => {
-  it("renders its label as an accessible button", () => {
-    render(<Button>Save</Button>)
+describe('Button', () => {
+  it('renders its label as an accessible button', () => {
+    render(<Button>Save</Button>);
 
-    expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument()
-  })
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
+  });
 
-  it("calls onClick when clicked", async () => {
-    const onClick = vi.fn()
-    render(<Button onClick={onClick}>Save</Button>)
+  it('calls onClick when clicked', async () => {
+    const onClick = vi.fn();
+    render(<Button onClick={onClick}>Save</Button>);
 
-    await userEvent.click(screen.getByRole("button", { name: "Save" }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(onClick).toHaveBeenCalledOnce()
-  })
+    expect(onClick).toHaveBeenCalledOnce();
+  });
 
-  it("does not call onClick when disabled", async () => {
-    const onClick = vi.fn()
+  it('does not call onClick when disabled', async () => {
+    const onClick = vi.fn();
     render(
       <Button disabled onClick={onClick}>
         Save
-      </Button>
-    )
+      </Button>,
+    );
 
-    await userEvent.click(screen.getByRole("button", { name: "Save" }))
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
-    expect(onClick).not.toHaveBeenCalled()
-  })
-})
+    expect(onClick).not.toHaveBeenCalled();
+  });
+});

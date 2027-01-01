@@ -11,17 +11,18 @@ session or the user asked for fixes; otherwise report them.
 1. **Commands.** Run all of them, even if an early one fails:
 
    ```bash
+   pnpm format:check
    pnpm typecheck
    pnpm lint
-   pnpm test
+   pnpm test:coverage
    pnpm build
-   bash .claude/skills/verify/check-boundaries.sh
+   pnpm check:boundaries
    ```
 
 2. **Rule checklists.** List the changed files with `git diff --name-only main` and `git status --short`, which adds
    untracked files. For each layer touched, go through "Before marking done" in its rule file against the actual code.
-3. **Coverage.** If `domain/`, `data/` or `presentation/controllers/` changed, run `pnpm test:coverage`. Changed files
-   there need 85%.
+3. **Coverage.** `pnpm test:coverage` fails if any file in `domain/`, `data/` or `presentation/controllers/` is below
+   85%. Add the missing tests; never lower the threshold.
 4. **Mocks.** List planned endpoints that are still mocked. That is not a failure, but always mention it.
 
 Never make a check pass by weakening it: no skipped tests, lint disables, `any`, or edits to the boundary script. If a
